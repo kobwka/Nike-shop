@@ -1,0 +1,376 @@
+# Nike-shop
+Nike clothes 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S-WEAR | Премиум Одежда и Кроссовки</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Цветовая Палитра "Премиум Спорт" --- */
+        :root {
+            --primary-bg: #0d0d0d; /* Глубокий черный фон */
+            --secondary-bg: #1c1c1c; /* Фон для карточек/секций */
+            --accent-color: #ff4500; /* Яркий Оранжево-Красный (Акцент) */
+            --text-color: #f0f0f0; 
+            --light-text: #a0a0a0; 
+            --font-family: 'Montserrat', sans-serif;
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--primary-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Общие элементы --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 3em;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        h2 strong {
+            color: var(--accent-color);
+        }
+        
+        /* --- Навигация и Шапка (Header) --- */
+        .header {
+            background-color: var(--primary-bg);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+        
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--text-color);
+            letter-spacing: 2px;
+        }
+
+        .nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 1em;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        .nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .cart-icon {
+            color: var(--text-color);
+            font-size: 1.5em;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .cart-icon:hover {
+            color: var(--accent-color);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            font-size: 0.7em;
+            font-weight: 700;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        /* --- Секция Hero (Главная) --- */
+        #hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--secondary-bg);
+            background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?fit=crop&w=1400&h=700&q=80'); /* Фон с кроссовками */
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-content {
+            text-align: left;
+            padding: 50px;
+            background: rgba(0, 0, 0, 0.7); /* Полупрозрачный фон для текста */
+            max-width: 600px;
+            margin-left: 5%;
+        }
+
+        #hero h1 {
+            font-size: 4em;
+            color: var(--text-color);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+        
+        #hero p {
+            font-size: 1.5em;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        /* --- Кнопка CTA --- */
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            transition: background-color 0.3s, transform 0.2s;
+            text-transform: uppercase;
+        }
+
+        .cta-button:hover {
+            background-color: #ff6a2d;
+            transform: scale(1.05);
+        }
+
+        /* --- Каталог (Product Grid) --- */
+        #catalog {
+            background-color: var(--primary-bg);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--secondary-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 69, 0, 0.3);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .card-info {
+            padding: 20px;
+        }
+        
+        .card-info h3 {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            color: var(--text-color);
+        }
+
+        .card-info .brand {
+            font-size: 0.9em;
+            color: var(--light-text);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        
+        .card-info .price {
+            font-size: 1.8em;
+            font-weight: 900;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .add-to-cart {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: var(--accent-color);
+            color: var(--primary-bg);
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .add-to-cart:hover {
+            background-color: #ff6a2d;
+        }
+
+        /* --- Футер --- */
+        .footer {
+            background-color: #000;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9em;
+            color: var(--light-text);
+            border-top: 1px solid #333;
+        }
+
+        /* --- Адаптивность --- */
+        @media (max-width: 768px) {
+            .header .container {
+                flex-wrap: wrap;
+            }
+            .logo {
+                width: 100%;
+                text-align: center;
+                margin-bottom: 15px;
+            }
+            .nav {
+                width: 100%;
+                text-align: center;
+            }
+            .nav a {
+                margin: 0 10px;
+            }
+            .cart-icon {
+                position: static;
+                margin-left: 20px;
+            }
+            .hero-content {
+                padding: 30px;
+                margin-left: 0;
+            }
+            #hero h1 {
+                font-size: 3em;
+            }
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">S-WEAR</div>
+            <nav class="nav">
+                <a href="#hero">Главная</a>
+                <a href="#catalog">Кроссовки</a>
+                <a href="#catalog">Одежда</a>
+                <a href="#footer">Контакты</a>
+            </nav>
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">3</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>НОВАЯ **КОЛЛЕКЦИЯ** 2025</h1>
+            <p>Премиум качество от мировых брендов.</p>
+            <a href="#catalog" class="cta-button">
+                Смотреть Каталог
+            </a>
+        </div>
+    </section>
+
+    <section id="catalog" class="section">
+        <div class="container">
+            <h2>**Хиты** Продаж</h2>
+            <div class="product-grid">
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd604029?fit=crop&w=400&h=350&q=80" alt="Nike Air X">
+                    <div class="card-info">
+                        <p class="brand">Nike</p>
+                        <h3>Air Max Alpha X</h3>
+                        <p class="price">35 990 тг</p>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1543306691-180b72a6a578?fit=crop&w=400&h=350&q=80" alt="Adidas Hoodie">
+                    <div class="card-info">
+                        <p class="brand">Adidas</p>
+                        <h3>Tech Fleece Hoodie</h3>
+                        <p class="price">19 500 тг</p>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1512374382149-23c4019a4e7e?fit=crop&w=400&h=350&q=80" alt="Reebok Runner">
+                    <div class="card-info">
+                        <p class="brand">Reebok</p>
+                        <h3>Classic Leather Runner</h3>
+                        <p class="price">28 000 тг</p>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1576566671077-b9c95b77c5fb?fit=crop&w=400&h=350&q=80" alt="Nike T-Shirt">
+                    <div class="card-info">
+                        <p class="brand">Nike</p>
+                        <h3>Pro Training T-Shirt</h3>
+                        <p class="price">12 490 тг</p>
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="footer">
+        <div class="container">
+            <p>&copy; 2025 S-WEAR. Все права защищены. Доставка по всему Казахстану.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
